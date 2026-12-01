@@ -26,6 +26,8 @@ h2{font-family:Georgia,serif;font-size:26px;letter-spacing:-.02em;margin:26px 0 
 .issue{background:#fffdf8;border:1px solid var(--line);border-top:5px solid var(--red);padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
 html[data-tg-theme="dark"] .issue{background:#1d2224}
 .issue h3{margin:0 0 6px;font-family:Georgia,serif;font-size:23px;letter-spacing:-.02em}
+.issue h3 a{text-decoration:none;color:var(--ink)}
+.issue h3 a:hover{color:var(--red)}
 .issue .no{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--red);text-transform:uppercase}
 .issue .meta{color:var(--muted);font-size:13px;margin:0}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
