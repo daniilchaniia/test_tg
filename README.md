@@ -31,10 +31,10 @@ python -m http.server 8777
 
 ## Публикация на GitHub Pages
 
-1. Создайте публичный репозиторий, например `labor-review`.
+1. Создайте публичный репозиторий, например `test_tg` (текущий адрес — `daniilchaniia/test_tg`).
 2. Загрузите содержимое этой папки в корень (`index.html` должен лежать в корне, не в подпапке).
 3. **Settings → Pages → Build and deployment**: Source `Deploy from a branch`, Branch `main`, папка `/ (root)`, **Save**.
-4. Через 1–2 минуты сайт откроется по адресу `https://<username>.github.io/labor-review/`.
+4. Через 1–2 минуты сайт откроется по адресу `https://<username>.github.io/<repo>/` — для текущего репозитория `https://daniilchaniia.github.io/test_tg/`.
 
 Проверьте: корень должен перекинуть на `issues/2026-11-28.html`, `/archive.html` — показать список.
 
@@ -43,7 +43,7 @@ python -m http.server 8777
 1. `@BotFather` → `/newbot` → имя и username (например `WorldLaborReviewBot`) → получите токен.
    **Токен не нужен для самого журнала** и не должен попадать в репозиторий.
 2. `@BotFather` → `/mybots` → выбрать бота → **Bot Settings → Configure Mini App → Enable Mini App**
-   → вставить `https://<username>.github.io/labor-review/`.
+   → вставить `https://daniilchaniia.github.io/test_tg/`.
 3. Готовая ссылка запуска: `https://t.me/WorldLaborReviewBot?startapp`.
 
 Отдельный сервер для бота не требуется, пока не нужна автоматическая публикация постов.
