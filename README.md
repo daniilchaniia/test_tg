@@ -40,11 +40,11 @@ python -m http.server 8777
 
 ## Бот и Mini App
 
-1. `@BotFather` → `/newbot` → имя и username (например `WorldLaborReviewBot`) → получите токен.
+1. `@BotFather` → `/newbot` → имя и username (например `labour_test_bot`) → получите токен.
    **Токен не нужен для самого журнала** и не должен попадать в репозиторий.
 2. `@BotFather` → `/mybots` → выбрать бота → **Bot Settings → Configure Mini App → Enable Mini App**
    → вставить `https://daniilchaniia.github.io/test_tg/`.
-3. Готовая ссылка запуска: `https://t.me/WorldLaborReviewBot?startapp`.
+3. Готовая ссылка запуска: `https://t.me/labour_test_bot?startapp`.
 
 Отдельный сервер для бота не требуется, пока не нужна автоматическая публикация постов.
 В `assets/config.js` пропишите фактический `botUsername` — от него зависят ссылки
@@ -53,7 +53,7 @@ python -m http.server 8777
 ## Пост в канале
 
 **Вариант A (вручную).** Текст анонса + ссылка на выпуск:
-`https://t.me/WorldLaborReviewBot?startapp=2026-11-28`
+`https://t.me/labour_test_bot?startapp=2026-11-28`
 
 **Вариант B (через Bot API).** Бот должен быть админом канала с правом публикации:
 
@@ -61,7 +61,7 @@ python -m http.server 8777
 curl -s "https://api.telegram.org/bot$TOKEN/sendMessage" \
   -d chat_id=@channel_username \
   -d text="Выпуск № 02 · 23–28 ноября 2026" \
-  --data-urlencode 'reply_markup={"inline_keyboard":[[{"text":"Читать выпуск","url":"https://t.me/WorldLaborReviewBot?startapp=2026-11-28"}]]}'
+  --data-urlencode 'reply_markup={"inline_keyboard":[[{"text":"Читать выпуск","url":"https://t.me/labour_test_bot?startapp=2026-11-28"}]]}'
 ```
 
 Важно: в канале кнопка должна быть обычной `url`-ссылкой. Тип `web_app` работает только
