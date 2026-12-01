@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архив выпусков · Мировое рабочее движение</title>
+<link rel="stylesheet" href="assets/hub.css">
+</head>
+<body>
+<header>
+  <div class="mast-top"><span>МЕЖДУНАРОДНЫЙ ЕЖЕНЕДЕЛЬНИК</span><span>Архив</span></div>
+  <div class="mast">
+    <div class="mark" aria-hidden="true">М<span>РД</span></div>
+    <div>
+      <h1>Архив<br>выпусков</h1>
+      <p>Все еженедельные выпуски, от новых к старым.</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+<main>
+  <p class="loading" id="status">Загружаю список выпусков…</p>
+  <p class="error" id="err" hidden></p>
+  <ul class="issues" id="list"></ul>
+</main>
+<footer>Дополненная русскоязычная редакция · Telegram Mini App</footer>
+
+<script src="assets/config.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="assets/tg.js"></script>
+<script>
+(async function () {
+  var status = document.getElementById('status');
+  var list = document.getElementById('list');
+  var err = document.getElementById('err');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function copyLink(link, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = 'Скопировано ✓';
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { window.prompt('Ссылка для канала:', link); });
+    } else {
+      window.prompt('Ссылка для канала:', link);
+    }
+  }
+
+  try {
+    var resp = await fetch('issues/index.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    var issues = await resp.json();
+    if (!issues.length) throw new Error('Список пуст');
+
+    issues.forEach(function (it, i) {
+      var li = el('li', 'issue');
+      var info = el('div');
+      info.appendChild(el('span', 'no', 'Выпуск № ' + it.number + (i === 0 ? ' · текущий' : '')));
+      var h3 = el('h3');
+      var a = el('a', null, it.title);
+      a.href = 'issues/' + it.file;
+      h3.appendChild(a);
+      info.appendChild(h3);
+      info.appendChild(el('p', 'meta', it.period + ' · ' + it.events + ' событий · ' + it.regions + ' регионов'));
+      info.appendChild(el('p', 'meta', it.subtitle));
+      li.appendChild(info);
+
+      var actions = el('div', 'actions');
+      var read = el('a', 'btn primary', 'Читать');
+      read.href = 'issues/' + it.file;
+      actions.appendChild(read);
+      var copy = el('button', 'btn', 'Ссылка для канала');
+      copy.type = 'button';
+      copy.addEventListener('click', function () { copyLink(TG.miniAppLink(it.slug), copy); });
+      actions.appendChild(copy);
+      li.appendChild(actions);
+      list.appendChild(li);
+    });
+    status.hidden = true;
+  } catch (e) {
+    status.hidden = true;
+    err.hidden = false;
+    err.textContent = 'Не удалось загрузить issues/index.json (' + e.message + '). При локальном просмотре запустите сервер: python -m http.server.';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Telegram-specific additions for issue pages. Loaded after the issue's own styles. */
+
+/* Dark palette (applied only when Telegram reports a dark colour scheme) */
+html[data-tg-theme="dark"]{
+  --ink:#e9e5db;
+  --paper:#14171a;
+  --muted:#a7aca6;
+  --line:#3a4140;
+  --red:#c4543f;
+  color-scheme:dark;
+}
+html[data-tg-theme="dark"] body{background:var(--paper);color:var(--ink)}
+html[data-tg-theme="dark"] .feature-card,
+html[data-tg-theme="dark"] .regional .tile,
+html[data-tg-theme="dark"] .story,
+html[data-tg-theme="dark"] .rail-controls button,
+html[data-tg-theme="dark"] input[type=search]{
+  background:#1d2224;
+  border-color:var(--line);
+  color:var(--ink);
+}
+html[data-tg-theme="dark"] input[type=search]::placeholder{color:#8d938f}
+html[data-tg-theme="dark"] .stats div,
+html[data-tg-theme="dark"] .section-bar{border-color:var(--line)}
+html[data-tg-theme="dark"] nav{border-top-color:var(--ink);border-bottom-color:var(--line)}
+html[data-tg-theme="dark"] a{color:#e08a6f}
+html[data-tg-theme="dark"] a:hover{color:#f0a98f}
+html[data-tg-theme="dark"] .it-front{background:#171d20;border-color:#2f3a3d;box-shadow:none}
+html[data-tg-theme="dark"] .it-front h3,
+html[data-tg-theme="dark"] .it-front .it-number strong{color:#bfe3ea}
+html[data-tg-theme="dark"] blockquote{background:#232a2c;border-left-color:var(--red);color:var(--ink)}
+html[data-tg-theme="dark"] .scale{background:#20282a;border-left-color:#5f8a72;color:var(--ink)}
+html[data-tg-theme="dark"] .status{background:#2a2320;border-left-color:var(--red);color:var(--ink)}
+html[data-tg-theme="dark"] .meta,
+html[data-tg-theme="dark"] .rail-hint,
+html[data-tg-theme="dark"] footer{color:var(--muted)}
+
+/* Share affordances */
+a.tg-share,
+a.tg-issue-share{
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--red);
+  border-bottom:1px dotted currentColor;
+  white-space:nowrap;
+}
+a.tg-issue-share{margin-left:auto;padding-left:6px}
+a.tg-share:hover,
+a.tg-issue-share:hover{color:#bf4935}

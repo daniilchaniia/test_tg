@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мировое рабочее движение · Mini App</title>
+<meta name="description" content="Международный еженедельник рабочего движения: забастовки, самоорганизация, солидарность.">
+<meta name="theme-color" content="#20282b">
+<link rel="stylesheet" href="assets/hub.css">
+</head>
+<body>
+<header>
+  <div class="mast-top"><span>МЕЖДУНАРОДНЫЙ ЕЖЕНЕДЕЛЬНИК</span><span>Mini App</span></div>
+  <div class="mast">
+    <div class="mark" aria-hidden="true">М<span>РД</span></div>
+    <div>
+      <h1>Мировое<br>рабочее движение</h1>
+      <p>Забастовки. Самоорганизация. Солидарность.</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+<main>
+  <p class="loading" id="status">Открываю последний выпуск…</p>
+  <p class="error" id="err" hidden></p>
+  <nav class="hub">
+    <a href="archive.html">Архив выпусков</a>
+  </nav>
+</main>
+<footer>Дополненная русскоязычная редакция · Telegram Mini App</footer>
+
+<script src="assets/config.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="assets/tg.js"></script>
+<script>
+(async function () {
+  var status = document.getElementById('status');
+  var err = document.getElementById('err');
+  function fail(msg) { status.hidden = true; err.hidden = false; err.textContent = msg; }
+
+  var param = (window.TG ? TG.startParam() : '').trim();
+
+  if (param === 'archive') { location.replace('archive.html'); return; }
+
+  var slug = '';
+  var article = '';
+  if (param) {
+    var parts = param.split(/[~:]/);
+    slug = parts[0];
+    article = parts[1] || '';
+    if (slug === 'archive') { location.replace('archive.html'); return; }
+  }
+
+  // Validate against issues/index.json; unknown startapp values fall back to the latest issue.
+  var known = null;
+  try {
+    var resp = await fetch('issues/index.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    known = await resp.json();
+  } catch (e) { known = null; }
+
+  if (known && known.length) {
+    if (!slug || !known.some(function (it) { return it.slug === slug; })) {
+      slug = known[0].slug;
+      article = '';
+    }
+  } else if (!slug) {
+    slug = '2026-11-28';   // index unavailable (e.g. file:// preview): latest published issue
+  }
+
+  if (!slug) { fail('Не найден ни один выпуск. Откройте архив.'); return; }
+
+  var target = 'issues/' + slug + '.html' + (article ? '#' + article : '');
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
