@@ -55,7 +55,19 @@ python -m http.server 8777
 **Вариант A (вручную).** Текст анонса + ссылка на выпуск:
 `https://t.me/labour_test_bot?startapp=2026-11-28`
 
-**Вариант B (через Bot API).** Бот должен быть админом канала с правом публикации:
+**Вариант B (через Bot API).** Бот должен быть админом канала с правом публикации.
+Токен в чат не вставляйте: положите его в файл `.token` в корне репозитория (он в `.gitignore`)
+или в переменную окружения `TELEGRAM_BOT_TOKEN`.
+
+```bash
+python tools/post_issue.py --chat @testforbotlabour --slug 2026-11-28 --dry-run   # показать payload
+python tools/post_issue.py --chat @testforbotlabour --slug 2026-11-28             # опубликовать
+```
+
+Скрипт сам берёт номер, период и счётчики из `issues/index.json`, ставит кнопку
+«Читать выпуск» со ссылкой `?startapp=<slug>` и подсказывает, если бот не админ.
+
+Тот же эффект вручную:
 
 ```bash
 curl -s "https://api.telegram.org/bot$TOKEN/sendMessage" \
